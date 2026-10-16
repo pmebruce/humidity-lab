@@ -1,9 +1,9 @@
 // Bump the cache name whenever any precached asset changes.
 const CACHE_PREFIX = 'humidity-lab-';
-const CACHE_NAME = 'humidity-lab-20260923-v3-type2-hero1';
+const CACHE_NAME = 'humidity-lab-20261017-psychrolib';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './psychrometrics.js', './process.js', './chart.js',
-  './manifest.webmanifest', './icons/icon-192.png',
+  './reference.js', './vendor/psychrolib.js', './vendor/PsychroLib-LICENSE.txt', './manifest.webmanifest', './icons/icon-192.png',
   './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'
 ];
 const base = self.registration.scope;

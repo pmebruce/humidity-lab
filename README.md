@@ -43,3 +43,7 @@ Serve `dist/` from HTTPS (or localhost for development). On every release that c
 Create a public GitHub repository, push these files to its `main` branch, and select **Settings → Pages → Build and deployment → GitHub Actions**. The included workflow publishes `dist/` on every push. App links, manifest scope and service worker paths are relative, so the PWA works under the repository path. Install it from the GitHub Pages URL and open it online once to cache the app.
 
 
+
+## PsychroLib 交叉驗證
+
+內附 PsychroLib 2.5.0（來源 commit 3066345dc8cf91bf59134147cf917f982c1fce13），僅將 UMD 包裝改為 ES module，保留 MIT 聲明。畫面可對照 W、露／霜點、焓與密度；零含濕量及濕球分界保留本工具的邊界處理。對照是同模型實作驗證，非獨立物理驗證。

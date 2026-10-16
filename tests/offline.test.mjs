@@ -37,7 +37,7 @@ function harness(corruptScript=false) {
 
 test('complete app is cached and navigations/scripts remain available when the network fails',async()=>{
   const h=harness(); await h.lifecycle('install'); await h.lifecycle('activate'); assert.equal(h.claimed,true);
-  assert.equal([...h.storage.values()][0].size,12);
+  assert.equal([...h.storage.values()][0].size,15);
   const networkCalls=h.fetches;h.setOffline();
   const html=await h.request('https://humidity.test/?installed=1');
   assert.ok((await html.text()).includes('id="psych-chart"'));

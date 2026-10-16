@@ -1,3 +1,4 @@
+import { compareReference } from './reference.js';
 import { calculate, PROPERTY_ROWS } from './psychrometrics.js';
 import { chartSvg } from './chart.js';
 import { deriveProcess, evaluateCondensation } from './process.js';
@@ -229,6 +230,12 @@ function renderFormula(current) {
   $('formula-steps').innerHTML = steps.map(([title, formula, value]) => `<article class="formula-step"><h3>${title}</h3><code>${formula}</code><p>${value}</p></article>`).join('');
 }
 
+function renderReference(s) {
+  const check=compareReference(s);
+  $('reference-status').textContent=check.ok ? (check.pass?'四項計算與 PsychroLib 一致（設定容差內）':'計算差異需檢查') : '暫不對照';
+  $('reference-note').textContent=check.note;
+  $('reference-rows').innerHTML=check.rows.map(r=>`<article><h3>${r.label}</h3><p>本工具 <strong>${fmt(r.local,5)}</strong><br>PsychroLib <strong>${fmt(r.reference,5)}</strong> ${r.unit}<br>差值 ${r.delta.toExponential(2)} · ${r.pass?'符合容差':'請檢查'}</p></article>`).join('');
+}
 function update() {
   const stateA = calculate(settings.A);
   processResult = deriveProcess(stateA, settings.process);
@@ -256,7 +263,7 @@ function update() {
   $('input-errors').textContent = Object.values(current.errors || {}).join(' ');
   $('input-errors').hidden = current.ok;
   if (Number.isFinite(current.rh)) $('rh-slider').value = current.rh;
-  renderMetrics(current); renderEngineering(); renderProperties(); renderFormula(current); drawChart();
+  renderReference(current); renderMetrics(current); renderEngineering(); renderProperties(); renderFormula(current); drawChart();
   $('point-readouts').innerHTML = ['A', ...(settings.compare ? ['B'] : [])].map(id => {
     const s = states[id];
     return `<button class="point-readout ${settings.active === id ? 'active' : ''}" data-condition="${id}" aria-pressed="${settings.active === id}"><span class="point-letter">${id}</span><span class="readout-main">${s.ok ? `<strong>${fmt(s.t, 1)} °C</strong><span>${fmt(s.rh, 1)}% RH</span><small>W ${fmt(s.w * 1000, 2)} g/kg · ${fmt(s.p, 3)} kPa</small>` : '<span>請檢查輸入條件</span>'}</span></button>`;
