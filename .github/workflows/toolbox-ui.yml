@@ -1,0 +1,28 @@
+name: Toolbox UI checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: toolbox-ui
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: pmebruce/engineering-toolbox
+          ref: 5b3d454f4007eef1a4f62e02ab8b0eb1c623ada4
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright && python -m playwright install --with-deps chromium
+      - name: Check the published toolbox after Pages refresh
+        run: |
+          sleep 90
+          python qa/check.py || (sleep 60 && python qa/check.py)
