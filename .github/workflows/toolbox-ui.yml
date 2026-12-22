@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: pmebruce/engineering-toolbox
-          ref: 5b3d454f4007eef1a4f62e02ab8b0eb1c623ada4
+          ref: 2434741ed644e573a9145991d8e8d832f71dcf8b
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
